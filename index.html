@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Benedictio Dei</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: 
+                linear-gradient(rgba(255, 232, 214, 0.85), rgba(248, 215, 182, 0.85)),
+                url('img/pattern.jpg') repeat;
+            background-size: auto;
+            color: #5D4037;
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Welcome Screen */
+        .welcome-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(93, 64, 55, 0.95);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 0.8s ease;
+        }
+
+        .welcome-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .start-button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, #D7CCC8, #BCAAA4);
+            color: #5D4037;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.2);
+            font-weight: bold;
+        }
+
+        .start-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.3);
+            background: linear-gradient(135deg, #BCAAA4, #A1887F);
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            padding: 40px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(93, 64, 55, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .birthday-person {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .photo-frame {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid rgba(255, 255, 255, 0.7);
+            box-shadow: 0 5px 15px rgba(93, 64, 55, 0.15);
+            transition: transform 0.3s ease;
+            background: white;
+        }
+
+        .photo-frame:hover {
+            transform: scale(1.05);
+        }
+
+        .birthday-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .birthday-message {
+            margin-top: 20px;
+        }
+
+        .birthday-message h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+            min-height: 60px;
+            color: #5D4037;
+        }
+
+        .birthday-message p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            min-height: 100px;
+            color: #795548;
+        }
+
+        /* Content Section */
+        .content-section {
+            margin-bottom: 40px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .content-section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2rem;
+            text-shadow: 1px 1px 2px rgba(255, 255, 255, 0.5);
+            color: #5D4037;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(93, 64, 55, 0.2);
+        }
+
+        .content-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 20px rgba(93, 64, 55, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .content-box.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .content-box:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(93, 64, 55, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .content-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #5D4037;
+            text-align: center;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(93, 64, 55, 0.1);
+        }
+
+        .content-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #795548;
+            text-align: justify;
+        }
+
+        .arabic-text {
+            font-size: 1.4rem;
+            text-align: center;
+            direction: rtl;
+            margin: 20px 0;
+            color: #5D4037;
+            font-weight: bold;
+            line-height: 2.5;
+        }
+
+        .translation {
+            font-style: italic;
+            color: #8D6E63;
+            margin-top: 10px;
+            padding-left: 20px;
+            border-left: 3px solid #D7CCC8;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(93, 64, 55, 0.2);
+            color: #5D4037;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .floating {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .birthday-message h1 {
+                font-size: 2rem;
+            }
+            
+            .birthday-message p {
+                font-size: 1rem;
+            }
+            
+            .content-box {
+                padding: 20px;
+            }
+            
+            .arabic-text {
+                font-size: 1.2rem;
+                line-height: 2;
+            }
+            
+            .content-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcomeScreen">
+        <button class="start-button" id="startButton">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</button>
+    </div>
+
+    <!-- Main Content -->
+    <div class="container" id="mainContent" style="display: none;">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="birthday-person">
+                <div class="photo-frame floating">
+                    <img src="img/birthday-person.jpeg" alt="Miftahul Huda" class="birthday-photo">
+                </div>
+                <div class="birthday-message">
+                    <h1 id="typing-text"></h1>
+                    <p id="typing-text-secondary"></p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Content Section -->
+        <section class="content-section" id="contentSection">
+            <h2 class="section-title">Dari Kami</h2>
+            
+            <div class="content-container">
+                <!-- Doa untuk Ayah dan Ibu -->
+                <div class="content-box" id="content1">
+                    <h3 class="content-title">Doa untuk Ayah dan Ibu</h3>
+                    <div class="arabic-text">
+                        رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا
+                    </div>
+                    <p class="translation">
+                        "Ya Tuhanku, sayangilah mereka berdua, sebagaimana mereka berdua telah mendidik aku waktu kecil." (QS. Al-Isra': 24)
+                    </p>
+                    <div class="content-text">
+                        <p>Ya Allah, limpahkanlah rahmat-Mu kepada Ayah dan Ibu kami yang telah membesarkan, mendidik, dan memberikan kasih sayang tanpa batas. Panjangkanlah umur mereka dalam kesehatan, keberkahan, dan ketaatan kepada-Mu.</p>
+                        <p>Ya Allah, ampuni segala kesalahan mereka, terimalah amal shalih mereka, dan masukkan mereka ke dalam surga-Mu yang penuh kenikmatan. Lindungilah mereka dari segala penyakit, kesusahan, dan kesedihan di dunia ini.</p>
+                        <p>Ya Allah, berikanlah kami kemampuan untuk berbakti kepada mereka, membahagiakan mereka, dan menjadi anak-anak yang selalu mendoakan kebaikan untuk mereka.</p>
+                    </div>
+                </div>
+
+                <!-- Ayat Al-Qur'an dan Hadits -->
+                <div class="content-box" id="content2">
+                    <h3 class="content-title">Ayat Al-Qur'an dan Hadits</h3>
+                    <div class="arabic-text">
+                        وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ وَبِالْوَالِدَيْنِ إِحْسَانًا
+                    </div>
+                    <p class="translation">
+                        "Dan Tuhanmu telah memerintahkan agar kamu jangan menyembah selain Dia dan hendaklah berbuat baik kepada ibu bapak." (QS. Al-Isra': 23)
+                    </p>
+                    <div class="arabic-text">
+                        ووَالسَّلٰمُ عَلَيَّ يَوْمَ وُلِدْتُّ وَيَوْمَ اَمُوْتُ وَيَوْمَ اُبْعَثُ حَيًّا
+                    </div>
+                    <p class="translation">
+                        "Dan kesejahteraan semoga dilimpahkan kepadaku, pada hari kelahiranku, pada hari wafatku, dan pada hari aku dibangkitkan hidup kembali." (QS. Maryam: 33)
+                    </p>
+                    <div class="content-text">
+                        <p>Rasulullah ﷺ bersabda: <em>"Ridha Allah bergantung pada ridha orang tua, dan murka Allah bergantung pada murka orang tua."</em> (HR. Tirmidzi)</p>
+                        <p>Rasulullah ﷺ juga bersabda: <em>"Seseorang tidak akan bisa membalas kebaikan ayahnya, kecuali jika dia menemukan ayahnya sebagai budak, lalu dia membelinya dan memerdekakannya."</em> (HR. Muslim)</p>
+                    </div>
+                </div>
+
+                <!-- Harapan Untuk Ayah -->
+                <div class="content-box" id="content3">
+                    <h3 class="content-title">Harapan Untuk Ayah</h3>
+                    <div class="content-text">
+                        <p>Di hari ulang tahun Ayah ini, kami sebagai anak-anak ingin menyampaikan harapan-harapan kami:</p>
+                        <ol style="padding-left: 20px; margin: 15px 0;">
+                            <li><strong>Kesehatan yang Prima:</strong> Semoga Allah senantiasa memberikan kesehatan yang baik kepada Ayah, agar bisa terus beraktivitas dengan lancar dan menikmati hidup dengan penuh kebahagiaan.</li>
+                            <li><strong>Keberkahan Usia:</strong> Semoga setiap detik, menit, dan jam dalam hidup Ayah dipenuhi dengan keberkahan dari Allah SWT.</li>
+                            <li><strong>Kesabaran dan Ketabahan:</strong> Semoga Ayah selalu diberikan kesabaran dalam menghadapi segala ujian hidup, dan ketabahan dalam meniti jalan kehidupan.</li>
+                            <li><strong>Rezeki yang Halal dan Berlimpah:</strong> Semoga Allah melapangkan rezeki Ayah, memudahkan segala urusan, dan memberikan kemudahan dalam bekerja.</li>
+                            <li><strong>Kebahagiaan Keluarga:</strong> Semoga keluarga kita selalu diberikan kedamaian, keharmonisan, dan saling menyayangi satu sama lain.</li>
+                            <li><strong>Ketaqwaan yang Bertambah:</strong> Semoga setiap bertambahnya usia, bertambah pula ketaqwaan Ayah kepada Allah SWT.</li>
+                        </ol>
+                        <p>Ayah, engkau adalah pahlawan kami, sandaran kami, dan teladan kami. Terima kasih atas segala pengorbanan dan kasih sayang yang tak pernah habis.</p>
+                    </div>
+                </div>
+
+                <!-- Permohonan Maaf & Penutup -->
+                <div class="content-box" id="content4">
+                    <h3 class="content-title">Permohonan Maaf & Penutup</h3>
+                    <div class="content-text">
+                        <p>Dengan segala kerendahan hati, kami sebagai anak-anak memohon maaf yang sebesar-besarnya kepada Ayah:</p>
+                        <ul style="padding-left: 20px; margin: 15px 0;">
+                            <li>Atas segala kesalahan yang pernah kami lakukan, baik yang disengaja maupun tidak disengaja.</li>
+                            <li>Atas segala kekurangan dalam berbakti dan menghormati Ayah.</li>
+                            <li>Atas segala kata-kata yang mungkin pernah menyakiti hati Ayah.</li>
+                            <li>Atas segala tindakan yang belum sesuai dengan harapan Ayah.</li>
+                        </ul>
+                        <p>Kami berjanji akan berusaha menjadi anak yang lebih baik, lebih berbakti, dan lebih bisa membanggakan Ayah dan Ibu.</p>
+                        <p><strong>Penutup:</strong></p>
+                        <p>Ya Allah, terimalah doa-doa kami untuk Ayah kami tercinta. Panjangkanlah umurnya, sehatkanlah badannya, lapangkanlah rezekinya, bahagiakanlah hidupnya, dan dekatkanlah dia kepada-Mu. Jadikanlah kami sebagai anak-anak yang senantiasa membahagiakan kedua orang tua kami, dunia dan akhirat.</p>
+                        <p style="text-align: center; margin-top: 20px; font-style: italic;">
+                            Selamat ulang tahun Ayah tersayang,<br>
+                            Semoga Allah selalu melimpahkan rahmat-Nya padamu.<br>
+                            Dari anak-anakmu yang selalu mencintaimu.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made with ❤ by Your Loving Children</p>
+        </footer>
+    </div>
+
+    <!-- Audio untuk lagu ulang tahun -->
+    <audio id="birthdayAudio" loop>
+        <source src="sound/541175__sergequadrado__happy-birthday-to-you-lullaby.mp3" type="audio/mpeg">
+        Browser Anda tidak mendukung elemen audio.
+    </audio>
+
+    <script>
+        // Elemen DOM
+        const welcomeScreen = document.getElementById('welcomeScreen');
+        const startButton = document.getElementById('startButton');
+        const mainContent = document.getElementById('mainContent');
+        const birthdayAudio = document.getElementById('birthdayAudio');
+        const contentSection = document.getElementById('contentSection');
+        const typingText = document.getElementById('typing-text');
+        const typingTextSecondary = document.getElementById('typing-text-secondary');
+
+        // Fungsi untuk memulai website
+        function startWebsite() {
+            // Sembunyikan layar selamat datang
+            welcomeScreen.classList.add('hidden');
+            
+            // Tampilkan konten utama setelah delay
+            setTimeout(() => {
+                mainContent.style.display = 'block';
+                // Mulai efek ketik untuk pesan ulang tahun
+                typeWriterEffect();
+            }, 800);
+            
+            // Mainkan audio ulang tahun dengan volume 40% lebih rendah (volume 0.6)
+            birthdayAudio.volume = 0.6;
+            birthdayAudio.play().catch(e => {
+                console.log("Autoplay diblokir oleh browser. Klik tombol untuk memutar audio.");
+            });
+        }
+
+        // Efek ketik untuk pesan ulang tahun
+        function typeWriterEffect() {
+            const originalText = "Selamat Ulang Tahun Ayah Kami Tercinta!";
+            const secondaryText = "Selamat ulang tahun, Ayah tercinta. Terima kasih atas bimbingan dan teladan yang Ayah berikan selama ini. Semoga Allah selalu melimpahkan kesehatan, kekuatan, dan kedamaian dalam setiap langkah Ayah. Aamiin";
+            
+            typingText.textContent = '';
+            typingTextSecondary.textContent = '';
+            
+            let i = 0;
+            function typeWriterPrimary() {
+                if (i < originalText.length) {
+                    typingText.textContent += originalText.charAt(i);
+                    i++;
+                    setTimeout(typeWriterPrimary, 100);
+                } else {
+                    // Setelah selesai mengetik pesan utama, mulai pesan kedua
+                    setTimeout(() => {
+                        typeWriterSecondary();
+                    }, 500);
+                }
+            }
+            
+            let j = 0;
+            function typeWriterSecondary() {
+                if (j < secondaryText.length) {
+                    typingTextSecondary.textContent += secondaryText.charAt(j);
+                    j++;
+                    setTimeout(typeWriterSecondary, 50); // Lebih cepat untuk pesan panjang
+                } else {
+                    // Setelah selesai mengetik pesan kedua, tampilkan konten
+                    setTimeout(showContent, 500);
+                }
+            }
+            
+            // Mulai efek ketik
+            setTimeout(typeWriterPrimary, 500);
+        }
+
+        // Fungsi untuk menampilkan konten dengan animasi
+        function showContent() {
+            // Tampilkan section konten
+            contentSection.classList.add('visible');
+            
+            // Tampilkan kotak konten satu per satu dengan delay
+            const contentBoxes = document.querySelectorAll('.content-box');
+            contentBoxes.forEach((box, index) => {
+                setTimeout(() => {
+                    box.classList.add('visible');
+                }, index * 400);
+            });
+        }
+
+        // Event listener untuk tombol mulai
+        startButton.addEventListener('click', startWebsite);
+
+        // Tambahkan efek hover pada kotak konten
+        document.addEventListener('DOMContentLoaded', function() {
+            const contentBoxes = document.querySelectorAll('.content-box');
+            contentBoxes.forEach(box => {
+                box.addEventListener('mouseenter', function() {
+                    if (this.classList.contains('visible')) {
+                        this.style.transform = 'translateY(-3px)';
+                    }
+                });
+                
+                box.addEventListener('mouseleave', function() {
+                    if (this.classList.contains('visible')) {
+                        this.style.transform = 'translateY(0)';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
